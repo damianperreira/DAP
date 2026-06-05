@@ -1,54 +1,32 @@
-import React from 'react'
-import Link from 'next/link'
+import { site } from '@/lib/content'
 
 export default function Footer() {
-  return (
-    <footer className="bg-primary-900 text-primary-500 py-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div>
-            <h3 className="text-2xl font-bold text-primary-400 mb-4">ZenRider</h3>
-            <p className="text-primary-600">
-              Health and Wellness powered by Intelligence
-            </p>
-          </div>
-          
-          <div>
-            <h4 className="text-lg font-semibold mb-4 text-primary-400">Contact</h4>
-            <p className="text-primary-600">sintabu@yahoo.com</p>
-            <p className="text-primary-600">Fort Lauderdale, FL</p>
-            <p className="text-primary-600">San Diego, CA</p>
-            <p className="text-primary-600">Austin, TX</p>
-          </div>
-          
-          <div>
-            <h4 className="text-lg font-semibold mb-4 text-primary-400">Quick Links</h4>
-            <ul className="space-y-2">
-              <li>
-                <Link href="#solutions" className="text-primary-600 hover:text-primary-400">
-                  Your Data. Your Journey.
-                </Link>
-              </li>
-              <li>
-                <Link href="#about" className="text-primary-600 hover:text-primary-400">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="#contact" className="text-primary-600 hover:text-primary-400">
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-          
-          {/* Removed Newsletter Section */}
+  const year = new Date().getFullYear()
 
-        </div>
-        <div className="border-t border-primary-800 mt-8 pt-8 text-center text-primary-600">
-          <p>© {new Date().getFullYear()} ZenRider. All rights reserved.</p>
-        </div>
+  return (
+    <footer className="border-t border-line bg-paper/40">
+      <div className="mx-auto flex max-w-content flex-col gap-6 px-6 py-12 md:flex-row md:items-center md:justify-between md:px-10">
+        <p className="font-serif text-lg text-ink">{site.name}</p>
+
+        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+          {site.social.map((s) => (
+            <li key={s.label}>
+              <a
+                href={s.href}
+                target={s.href.startsWith('http') ? '_blank' : undefined}
+                rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className="text-sm text-muted transition-colors hover:text-accent"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p className="text-sm text-muted">
+          © {year} {site.name}
+        </p>
       </div>
     </footer>
   )
-} 
+}

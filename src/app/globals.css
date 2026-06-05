@@ -2,18 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-rgb: 255, 255, 255;
-}
-
-body {
-  color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-rgb));
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* offset anchor targets so the fixed header doesn't cover them */
+    scroll-padding-top: 6rem;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
-} 
+
+  /* Editorial section eyebrow label */
+  .eyebrow {
+    @apply text-xs font-sans font-medium uppercase tracking-[0.2em] text-accent;
+  }
+}

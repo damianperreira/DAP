@@ -1,12 +1,23 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, Fraunces } from 'next/font/google'
 import './globals.css'
+import { site } from '@/lib/content'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  variable: '--font-fraunces',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
-  title: 'ZenRider - Live Intentionally, Fueled by Health, Motion & Mindfulness',
-  description: 'ZenRider is a personal dashboard of movement, creativity, and purpose — blending fitness stats, photography, life experience, and insights into one living, breathing digital story.',
+  title: `${site.name} — Personal Site & Photography`,
+  description: site.tagline,
 }
 
 export default function RootLayout({
@@ -15,12 +26,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <main className="min-h-screen bg-white">
-          {children}
-        </main>
+    <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
+      <body className="bg-cream font-sans text-ink antialiased">
+        {children}
       </body>
     </html>
   )
-} 
+}

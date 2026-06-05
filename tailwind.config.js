@@ -7,20 +7,23 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          900: '#001219', // Darkest blue
-          800: '#005F73', // Dark blue
-          700: '#0A9396', // Teal
-          600: '#94D2BD', // Light teal
-          500: '#E9D8A6', // Light yellow
-          400: '#EE9B00', // Orange
-          300: '#CA6702', // Dark orange
-          200: '#BB3E03', // Rust
-          100: '#AE2012', // Dark rust
-          50: '#9B2226',  // Burgundy
-        },
+        // Warm editorial palette
+        cream: '#FAF6EE', // page background
+        paper: '#F1E9DA', // raised surfaces / alternating sections
+        ink: '#211C16', // primary text
+        muted: '#6F6657', // secondary text
+        line: '#E3D9C6', // hairline borders
+        accent: '#B4541E', // terracotta accent
+        'accent-dark': '#8E3F14',
+      },
+      fontFamily: {
+        serif: ['var(--font-fraunces)', 'Georgia', 'Cambria', 'serif'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+      },
+      maxWidth: {
+        content: '72rem',
       },
     },
   },
   plugins: [],
-} 
+}

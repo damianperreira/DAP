@@ -1,60 +1,71 @@
-import React from 'react'
+'use client'
+
+import { useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
+import { site, nav } from '@/lib/content'
 
 export default function Navigation() {
-  return (
-    <nav className="fixed w-full bg-primary-900/90 backdrop-blur-sm z-50">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-20">
-          <Link href="/" className="text-2xl font-bold text-primary-500">
-            ZenRider
-          </Link>
-          
-          <div className="hidden md:flex items-center space-x-8">
-            <Link href="#contact-form" className="text-primary-500 hover:text-primary-400">
-              Contact
-            </Link>
-            <a 
-              style={{
-                display: 'inline-block',
-                backgroundColor: '#FC5200',
-                color: '#fff',
-                padding: '5px 10px 5px 30px',
-                fontSize: '11px',
-                fontFamily: 'Helvetica, Arial, sans-serif',
-                whiteSpace: 'nowrap',
-                textDecoration: 'none',
-                backgroundRepeat: 'no-repeat',
-                backgroundPosition: '10px center',
-                borderRadius: '3px',
-                backgroundImage: 'url("https://badges.strava.com/logo-strava-echelon.png")'
-              }}
-              href="https://strava.com/athletes/1395439"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Follow me on
-              <Image
-                src="https://badges.strava.com/logo-strava.png"
-                alt="Strava"
-                style={{
-                  marginLeft: '2px',
-                  verticalAlign: 'text-bottom'
-                }}
-                height={13}
-                width={51}
-              />
-            </a>
-          </div>
+  const [open, setOpen] = useState(false)
 
-          <button className="md:hidden text-primary-500">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </nav>
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-cream/85 backdrop-blur-md">
+      <nav className="mx-auto flex max-w-content items-center justify-between px-6 py-4 md:px-10">
+        <Link
+          href="#top"
+          className="font-serif text-lg font-semibold tracking-tight text-ink"
+        >
+          {site.name}
+        </Link>
+
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-8 md:flex">
+          {nav.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="text-sm text-muted transition-colors hover:text-accent"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        {/* Mobile toggle */}
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          className="text-ink md:hidden"
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
+          <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d={open ? 'M6 18L18 6M6 6l12 12' : 'M4 7h16M4 12h16M4 17h16'}
+            />
+          </svg>
+        </button>
+      </nav>
+
+      {/* Mobile menu */}
+      {open && (
+        <ul className="flex flex-col gap-1 border-t border-line/70 px-6 pb-4 pt-2 md:hidden">
+          {nav.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="block py-2 text-sm text-muted hover:text-accent"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
   )
-} 
+}
